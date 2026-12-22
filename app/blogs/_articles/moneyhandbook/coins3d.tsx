@@ -167,6 +167,8 @@ function makeStage(el: HTMLCanvasElement) {
   const [sc, sx] = canvas(128);
   const sg = sx.createRadialGradient(64, 64, 6, 64, 64, 64);
   sg.addColorStop(0, "rgba(28,22,48,.38)");
+  sg.addColorStop(0.45, "rgba(28,22,48,.13)");
+  sg.addColorStop(0.82, "rgba(28,22,48,0)");
   sg.addColorStop(1, "rgba(28,22,48,0)");
   sx.fillStyle = sg;
   sx.fillRect(0, 0, 128, 128);
@@ -445,7 +447,7 @@ export function SpinCoin({
   back,
   metal = "gold",
   r = 92,
-  height = 240,
+  height = 280,
   label,
 }: {
   front: Strike;
@@ -462,8 +464,8 @@ export function SpinCoin({
     (stage, ptr) => {
       const still = reducedMotion();
       const c = stage.coin(r, r * 0.13, metal, stage.face(1024, front), stage.face(1024, back));
-      const shade = stage.shadow(r * 2.9, r * 2.9);
-      shade.position.set(r * 0.14, -r * 0.3, -60);
+      const shade = stage.shadow(r * 2.7, r * 2.7);
+      shade.position.set(r * 0.1, -r * 0.22, -60);
       let flip = 0;
       return (t) => {
         const s = state.current;
