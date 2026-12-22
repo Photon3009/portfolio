@@ -1,12 +1,11 @@
+import Image from "next/image";
 import {
   AllocationCalc,
   AssetRoles,
   BehaviourGap,
   FeeDrag,
   GoalCalc,
-  GoldCoin,
   HealthStack,
-  HeroCoins,
   HorizonBar,
   LossDots,
   Mark,
@@ -97,13 +96,46 @@ function OL({ children }: { children: React.ReactNode }) {
 
 /* -------------------------------------------------------------------------- */
 
+/* Public-domain paintings, cropped to one wide band. */
+function Art({
+  src,
+  alt,
+  credit,
+  priority,
+}: {
+  src: string;
+  alt: string;
+  credit: string;
+  priority?: boolean;
+}) {
+  return (
+    <figure className={priority ? "" : "my-10"}>
+      <Image
+        src={src}
+        alt={alt}
+        width={1420}
+        height={700}
+        priority={priority}
+        sizes="(min-width: 680px) 640px, 100vw"
+        className="h-auto w-full rounded-md"
+      />
+      <figcaption className="mt-2.5 text-[12px] leading-[1.6] text-neutral-400">{credit}</figcaption>
+    </figure>
+  );
+}
+
 export default function MoneyHandbookArticle() {
   return (
     <article className="text-[15px] leading-[1.8] text-neutral-700">
       <Toc items={CHAPTERS} />
       <SketchDefs />
 
-      <HeroCoins />
+      <Art
+        src="/article/money/moneylender.jpg"
+        alt="Detail of a 1514 painting: a moneylender weighs gold coins on a small hand scale while his wife turns the page of a book"
+        credit="Quentin Matsys, The Moneylender and His Wife (detail), 1514."
+        priority
+      />
 
       <p className="mb-5 mt-8">
         Everything you need to run your money in India, in one place: where to
@@ -508,7 +540,11 @@ export default function MoneyHandbookArticle() {
           exists to promote gold) finds that 7.5 to 15% gold improved
           risk-adjusted returns of an Indian portfolio between 2006 and 2025.
         </P>
-        <GoldCoin />
+        <Art
+          src="/article/money/gold.jpg"
+          alt="Detail of an oil painting of a woman in a red and gold sari wearing gold earrings, a nose ring and necklaces, holding a plate of fruit"
+          credit="Raja Ravi Varma, The Maharashtrian Lady (detail), 1890s. Most of India’s gold is held like this, as jewellery."
+        />
         <P>
           <B>Don’t extrapolate recent returns.</B> Gold in rupees returned
           about 14% a year over the 20 years to mid-2026, ahead of the Nifty.
@@ -700,6 +736,11 @@ export default function MoneyHandbookArticle() {
         id="review"
         rule="Investors lose more to their own behaviour than to bad funds. Automate, review once a year, and otherwise do nothing."
       >
+        <Art
+          src="/article/money/balance.jpg"
+          alt="Detail of Vermeer’s painting of a woman standing calmly at a table, holding a small empty balance level in her right hand, with pearls and gold on the table"
+          credit="Johannes Vermeer, Woman Holding a Balance (detail), about 1664. Once a year, weigh what you have and change nothing else."
+        />
         <P>
           <B>The behaviour gap.</B> Between 2003 and 2022 Indian equity funds
           returned 19.1% a year while the average investor in them earned 13.8%

@@ -1,13 +1,9 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { Kalam } from "next/font/google";
-import type { Stack } from "./coins3d";
 
 /* The 3D coins pull in three.js, so they load only in the browser, on demand. */
-const CoinStacks = dynamic(() => import("./coins3d").then((m) => m.CoinStacks), { ssr: false });
-const SpinCoin = dynamic(() => import("./coins3d").then((m) => m.SpinCoin), { ssr: false });
 
 /* Handwriting, used only for lettering inside the drawings. Kalam carries the rupee sign. */
 const kalam = Kalam({ weight: ["300", "400", "700"], subsets: ["latin"], display: "swap" });
@@ -448,104 +444,6 @@ export function Toc({ items }: { items: { id: string; title: string }[] }) {
         ))}
       </ol>
     </nav>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* hero drawing: coins drop onto three stacks, then a sprout grows             */
-/* -------------------------------------------------------------------------- */
-
-function CoinStack({
-  x,
-  n,
-  base,
-  delay,
-}: {
-  x: number;
-  n: number;
-  base: number;
-  delay: number;
-}) {
-  const coins = [];
-  for (let k = 0; k < n; k++) {
-    const y = base - k * 11;
-    coins.push(
-      <g
-        key={k}
-        style={{ animation: `mhDrop 420ms ${EASE} both`, animationDelay: `${delay + k * 90}ms` }}
-      >
-        <path
-          d={`M${x - 30},${y - 9} v9 a30,9 0 0 0 60,0 v-9`}
-          fill="#fff"
-          stroke={INK}
-          strokeWidth="1.4"
-        />
-        <ellipse
-          cx={x}
-          cy={y - 9}
-          rx="30"
-          ry="9"
-          fill={k === n - 1 ? MARK : "#fff"}
-          stroke={INK}
-          strokeWidth="1.4"
-        />
-      </g>
-    );
-  }
-  return <g>{coins}</g>;
-}
-
-const HERO_STRIKE = { centre: "₹", top: "THE MONEY HANDBOOK", bottom: "INDIA · 2026" };
-const HERO_STACKS: Stack[] = [
-  { n: 3, metal: "copper", strike: HERO_STRIKE },
-  { n: 6, metal: "silver", strike: HERO_STRIKE },
-  { n: 10, metal: "gold", strike: HERO_STRIKE },
-];
-
-export function HeroCoins() {
-  return (
-    <div className="h-[220px]">
-      <CoinStacks
-        stacks={HERO_STACKS}
-        r={58}
-        thickness={11}
-        height={220}
-        label="Three stacks of metal coins, copper, silver and gold, each taller than the last"
-        fallback={<HeroDrawing />}
-      />
-    </div>
-  );
-}
-
-function HeroDrawing() {
-  const base = 178;
-  const top = base - 8 * 11 - 9; // top face of the tallest stack
-  return (
-    <svg
-      viewBox="0 0 360 200"
-      className="mx-auto block h-auto w-full max-w-[22rem]"
-      role="img"
-      aria-label="Three stacks of coins, each taller than the last, with a small plant growing from the tallest"
-    >
-      <g filter="url(#mh-wobble)" strokeLinecap="round" strokeLinejoin="round">
-        <line x1="24" y1={base + 9} x2="336" y2={base + 9} stroke={INK} strokeOpacity="0.25" strokeWidth="1.2" />
-        <CoinStack x={90} n={2} base={base} delay={150} />
-        <CoinStack x={180} n={5} base={base} delay={350} />
-        <CoinStack x={270} n={8} base={base} delay={700} />
-        <g
-          style={{
-            animation: `mhGrow 700ms ${EASE} both`,
-            animationDelay: "1500ms",
-            transformBox: "fill-box",
-            transformOrigin: "50% 100%",
-          }}
-        >
-          <path d={`M270,${top} C270,${top - 18} 268,${top - 30} 272,${top - 46}`} fill="none" stroke={INK} strokeWidth="1.5" />
-          <path d={`M271,${top - 24} C256,${top - 26} 248,${top - 38} 250,${top - 48} C262,${top - 46} 270,${top - 38} 271,${top - 24} Z`} fill={MARK} stroke={INK} strokeWidth="1.4" />
-          <path d={`M272,${top - 44} C284,${top - 44} 294,${top - 54} 294,${top - 66} C282,${top - 66} 272,${top - 58} 272,${top - 44} Z`} fill={MARK} stroke={INK} strokeWidth="1.4" />
-        </g>
-      </g>
-    </svg>
   );
 }
 
@@ -1215,25 +1113,6 @@ export function FeeDrag() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* gold: a coin with two true sides                                            */
-/* -------------------------------------------------------------------------- */
-
-export function GoldCoin() {
-  return (
-    <Fig caption="Both sides are true. Gold earns nothing on its own, and a small share of it still steadies everything else you hold.">
-      <div className="h-[280px]">
-        <SpinCoin
-          front={{ centre: "10%", top: "OF YOUR PORTFOLIO", bottom: "A SHOCK ABSORBER" }}
-          back={{ centre: "0%", top: "INTEREST IT PAYS", bottom: "EARNS NOTHING ITSELF" }}
-          label="A gold coin. One side reads 10% of your portfolio, the other 0% interest. Drag to turn it, press Enter to flip it."
-        />
-      </div>
-      <p className="text-center text-[13px] text-neutral-500">drag to turn · tap to flip</p>
-    </Fig>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
 /* futures and options: 100 traders                                            */
 /* -------------------------------------------------------------------------- */
 
@@ -1282,11 +1161,6 @@ export function LossDots() {
 /* the behaviour gap                                                           */
 /* -------------------------------------------------------------------------- */
 
-const GAP_STACKS: Stack[] = [
-  { n: 33, metal: "gold", strike: { centre: "19%", top: "WHAT THE FUNDS", bottom: "RETURNED A YEAR" } },
-  { n: 13, metal: "silver", strike: { centre: "14%", top: "WHAT INVESTORS", bottom: "EARNED A YEAR" } },
-];
-
 function GapBody() {
   const seen = useFigSeen();
   const years = 20;
@@ -1298,24 +1172,27 @@ function GapBody() {
   ];
   return (
     <>
-      <div className="h-[300px]">
-        <CoinStacks
-          stacks={GAP_STACKS}
-          r={40}
-          thickness={7}
-          height={300}
-          play={seen}
-          label="Two stacks of coins: 33 gold coins for what the funds returned, 13 silver coins for what the average investor earned"
-        />
-      </div>
-      <div className="mt-2 flex justify-center">
-        {rows.map(([who, rate, v]) => (
-          <div key={who} className="w-[124px] text-center leading-tight">
-            <div className="text-[20px] font-medium tabular-nums text-neutral-900">
-              <Rupees value={seen ? v : 1e5} ms={2400} />
+      <div className="space-y-5">
+        {rows.map(([who, rate, v], k) => (
+          <div key={who}>
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-[13px] text-neutral-700">
+                {who} <span className="text-neutral-400">· {rate}</span>
+              </span>
+              <span className="text-[15px] font-medium tabular-nums text-neutral-900">
+                <Rupees value={seen ? v : 1e5} ms={1400} />
+              </span>
             </div>
-            <div className="mt-1 text-[13px] text-neutral-700">{who}</div>
-            <div className="text-[12px] text-neutral-500">{rate}</div>
+            <div className="mt-2 h-2 rounded-full bg-neutral-200/70">
+              <div
+                className="h-full rounded-full"
+                style={{
+                  width: seen ? `${(v / fund) * 100}%` : "3%",
+                  background: k === 0 ? INK : "#a3a3a3",
+                  transition: `width 1400ms ${EASE} ${k * 150}ms`,
+                }}
+              />
+            </div>
           </div>
         ))}
       </div>
@@ -1330,7 +1207,7 @@ function GapBody() {
 
 export function BehaviourGap() {
   return (
-    <Fig caption="What ₹1 lakh became over the 20 years from 2003 to 2022 at each rate; one coin is ₹1 lakh. Same funds; the only difference is when people bought and sold. Click the coins to drop them again.">
+    <Fig caption="What ₹1 lakh became over the 20 years from 2003 to 2022 at each rate. Same funds; the only difference is when people bought and sold.">
       <GapBody />
     </Fig>
   );

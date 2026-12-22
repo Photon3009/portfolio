@@ -36,7 +36,7 @@ export const blogs: Blog[] = [
     readingMinutes: 15,
     title: "The Money Handbook",
     kicker: "personal finance for India · figures as of December 2026",
-    thumbnail: "/article/money/thumb.svg",
+    thumbnail: "/article/money/thumb.jpg",
     summary:
       "Accounts, emergency fund, insurance, investing, goals and tax for a salaried person in India, in the order you should do them. With calculators for your asset mix and your goals.",
     Content: MoneyHandbookArticle,
