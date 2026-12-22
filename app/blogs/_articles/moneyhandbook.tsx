@@ -472,11 +472,8 @@ export default function MoneyHandbookArticle() {
             counts the ones that vanished too.
           </li>
           <li>
-            <B>Winning doesn’t last.</B> Studies that follow top funds over
-            time, such as S&amp;P’s persistence scorecards, find that few stay
-            on top for five years running. Last
-            decade’s star is roughly as likely as any other fund to lag next
-            decade.
+            <B>Winning doesn’t last.</B> S&amp;P’s persistence scorecard, which tracks this in the US, found that only about 8% of funds that beat their benchmark in one year kept beating it in each of the next two. A
+            good record is a poor guide to the next one.
           </li>
         </UL>
         <P>
@@ -520,18 +517,14 @@ export default function MoneyHandbookArticle() {
         />
         <P>
           <B>You already own mid and small caps.</B> The Nifty 500 holds large,
-          mid and small companies in proportion to their size, roughly three
-          quarters large and a quarter mid and small. That is why it is the
+          mid and small companies in proportion to their size, about 70% large, 19% mid and 10% small by NSE’s latest count. That is why it is the
           core rather than the Nifty 50, which holds only the 50 largest.
           Don’t add a large-cap or flexi-cap fund on top: it owns what the
           Nifty 500 already owns.
         </P>
         <P>
           <B>Why not more mid and small caps?</B> They have returned more over
-          some long stretches, and they pay for it in falls. In 2008 Indian
-          small caps lost about 70% and mid caps about 65%, against about 55%
-          for the Nifty 50, and small caps fell by more than half again
-          between 2018 and 2020. Extra return only arrives if you hold on
+          some long stretches, and they pay for it in falls. Between the 2008 peak and the 2009 bottom, Indian small caps lost about 75% and mid caps about 65%, against about 55% for the Nifty 50; between 2018 and 2020 small caps fell about 60% again. Extra return only arrives if you hold on
           through those falls, which is exactly when most people sell. A
           Midcap 150 fund for up to a quarter of your equity gives you the
           tilt without betting the plan on your nerve.
@@ -539,8 +532,7 @@ export default function MoneyHandbookArticle() {
         <P>
           <B>Choosing one fund for an index.</B> Several companies run a Nifty
           500 fund, and they differ in only three ways. Pick the direct plan and
-          growth option, then the lowest expense ratio (under about 0.3% for a
-          Nifty 50 fund, about 0.5% for the others), then the smallest tracking
+          growth option, then the lowest expense ratio (the cheapest Nifty 50 and Nifty 500 direct plans charge about 0.1% a year; skip any above about 0.3%), then the smallest tracking
           difference, the amount by which its return trailed the index over 3
           years. Both are on the fund’s factsheet.
         </P>
