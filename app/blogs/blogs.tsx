@@ -1,6 +1,7 @@
 import type React from "react";
 import AiAgentArticle from "./_articles/aiagent";
 import ContextGraphsArticle from "./_articles/contextgraphs";
+import MoneyHandbookArticle from "./_articles/moneyhandbook";
 import KnowledgeGraphArticle from "./_articles/knowledgegraph";
 import StereotypeArticle from "./_articles/stereotype";
 
@@ -14,6 +15,11 @@ export interface Blog {
   /** render the reader in a wider column — for articles with interactive figures */
   wide?: boolean;
   kicker?: string;
+  /**
+   * Skip the LessWrong reader chrome: off-white page, narrow sans column,
+   * small serif title. For pieces that carry their own look.
+   */
+  bare?: boolean;
   /** ISO date the piece went up. Taken from the first commit that added it. */
   date: string;
   /**
@@ -24,6 +30,18 @@ export interface Blog {
 }
 
 export const blogs: Blog[] = [
+  {
+    slug: "money-handbook",
+    date: "2026-12-22",
+    readingMinutes: 15,
+    title: "The Money Handbook",
+    kicker: "personal finance for India · figures as of December 2026",
+    thumbnail: "/article/money/thumb.svg",
+    summary:
+      "Accounts, emergency fund, insurance, investing, goals and tax for a salaried person in India, in the order you should do them. With calculators for your asset mix and your goals.",
+    Content: MoneyHandbookArticle,
+    bare: true,
+  },
   {
     slug: "mechanic-is-a-man",
     date: "2026-08-16",
