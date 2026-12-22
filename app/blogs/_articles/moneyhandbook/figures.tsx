@@ -1221,7 +1221,7 @@ export function FeeDrag() {
 export function GoldCoin() {
   return (
     <Fig caption="Both sides are true. Gold earns nothing on its own, and a small share of it still steadies everything else you hold.">
-      <div className="h-[240px]">
+      <div className="h-[280px]">
         <SpinCoin
           front={{ centre: "10%", top: "OF YOUR PORTFOLIO", bottom: "A SHOCK ABSORBER" }}
           back={{ centre: "0%", top: "INTEREST IT PAYS", bottom: "EARNS NOTHING ITSELF" }}
