@@ -9,7 +9,6 @@ import {
   HorizonBar,
   LossDots,
   Mark,
-  OrderStairs,
   SketchDefs,
   SplitBar,
   T,
@@ -138,24 +137,36 @@ export default function MoneyHandbookArticle() {
       />
 
       <p className="mb-5 mt-8">
-        Everything you need to run your money in India, in one place: where to
-        keep it, how to protect it, what to invest in, and what to ignore.{" "}
-        <Mark>Do the chapters in order and you never need another product, tip or app.</Mark>
+        Nobody teaches you money. Your first salary arrives, and so does
+        everyone with an opinion: the bank wants to sell you an insurance plan
+        that is secretly an investment, an app makes trading feel like a game,
+        a colleague has a stock tip, and a relative says buy land. Almost all of
+        it is someone selling something.
       </p>
       <P>
-        It is written for a salaried person. Rates, tax rules and figures are as
-        of December 2026 and change every year, so check the current number
-        before you act on one. This is general guidance, not advice for your
-        specific situation.
+        The useful version is quieter. Running your money well comes down to a
+        few dull decisions, made once and then left alone:{" "}
+        <Mark>
+          clear expensive debt, keep six months of cash, insure your health and
+          your income, and send the rest into index funds, safe debt and a
+          little gold, automatically, every month.
+        </Mark>
       </P>
-
-      <OrderStairs />
-
       <P>
-        One thing before you start: if you carry credit card debt or any loan
-        charging more than about 12% a year, clear that first. Paying it off is
-        a guaranteed return no investment in this handbook can match.
+        That is the whole trick. The hard part isn’t knowing it. It’s not
+        fiddling with it when markets fall, or when a friend doubles their
+        money on something you skipped.
       </P>
+      <P>
+        What follows is every number you need to set it up in India: how much,
+        where, which product, what it costs and how it is taxed. Read it once,
+        set it up over a weekend, and get back to your life.
+      </P>
+      <p className="mb-5 text-[12.5px] leading-[1.6] text-neutral-400">
+        Figures as of December 2026; rates and tax rules change every year, so
+        check the current number before you act. General guidance, not advice
+        for your situation.
+      </p>
 
       {/* ------------------------------------------------------------------ */}
       <Ch
@@ -407,10 +418,27 @@ export default function MoneyHandbookArticle() {
           asset you are short of. Send new money there.
         </P>
         <P>
-          <B>Rebalancing.</B> Once a year, compare your mix to the target. If
-          an asset is off by more than 5 points, direct new money to the
-          laggard; sell only if that isn’t enough. Vanguard’s research finds
-          once a year is about optimal, and more frequent rebalancing adds
+          <B>Rebalancing.</B> Once a year, add up everything you hold in three
+          buckets. Equity is every equity fund and share. Debt is EPF, PPF, FDs
+          and debt funds, but not the emergency fund. Gold is gold funds and
+          ETFs. If a bucket is more than 5 points off target, send new money
+          to the ones that are short; sell only if that isn’t enough.
+        </P>
+        <T
+          head={["", "Target", "You hold", "Should be", "Move"]}
+          rows={[
+            ["Equity", "70%", "₹7.8 lakh (78%)", "₹7.0 lakh", "−₹80,000"],
+            ["Debt", "20%", "₹1.5 lakh (15%)", "₹2.0 lakh", "+₹50,000"],
+            ["Gold", "10%", "₹0.7 lakh (7%)", "₹1.0 lakh", "+₹30,000"],
+          ]}
+        />
+        <P>
+          In this example of a ₹10 lakh portfolio after a good year for
+          stocks, the simplest fix is to pause the equity SIP and point those
+          months of new money at debt and gold until the ₹80,000 gap closes. If
+          you’d rather fix it in one go, sell ₹80,000 of equity (gains held over
+          a year are tax-free up to ₹1.25 lakh) and buy the other two.
+          Vanguard’s research finds once a year is about right; more often adds
           almost nothing.
         </P>
       </Ch>
@@ -428,6 +456,37 @@ export default function MoneyHandbookArticle() {
           return minus a small fee.
         </P>
         <P>
+          <B>“But my fund beat the Nifty.”</B> Some active funds do, for a
+          while. Three things usually explain it:
+        </P>
+        <UL>
+          <li>
+            <B>The wrong comparison.</B> A flexi-cap or mid-cap fund that beat
+            the Nifty 50 mostly owned smaller companies in years when smaller
+            companies rose. Compare it with its own benchmark, the one on its
+            factsheet, or with a Nifty 500 index fund.
+          </li>
+          <li>
+            <B>Survivors only.</B> Funds that did badly get merged or closed,
+            so any list of top funds shows only the ones that lasted. SPIVA
+            counts the ones that vanished too.
+          </li>
+          <li>
+            <B>Winning doesn’t last.</B> Studies that follow top funds over
+            time, such as S&amp;P’s persistence scorecards, find that few stay
+            on top for five years running. Last
+            decade’s star is roughly as likely as any other fund to lag next
+            decade.
+          </li>
+        </UL>
+        <P>
+          If you already hold one, check its return after fees against its
+          benchmark index over 5 and 10 years; both are on the factsheet. If it
+          trails, switch it to the index fund as the section below explains. If
+          it is ahead and you want to keep it, cap it at about a quarter of
+          your equity and give it the same check every year.
+        </P>
+        <P>
           <B>Costs compound.</B> A regular plan pays your distributor 0.5 to
           1.5% a year out of your returns. One percentage point less return
           leaves you with 16% less money after 20 years and 24% less after 30.
@@ -435,12 +494,78 @@ export default function MoneyHandbookArticle() {
         </P>
         <FeeDrag />
         <P>
-          <B>How many funds.</B> One Nifty 50 or Nifty 500 index fund is a
-          complete core. Mid and small caps have returned more with much bigger
-          falls; a Nifty Next 50 or Midcap 150 index fund for up to a quarter
-          of your equity is plenty. Past 4 or 5 funds you own the same
-          companies several times.
+          <B>What to buy.</B> Index funds that track the same index hold the
+          same companies, so you only ever need one per index. A complete
+          equity portfolio is two funds, three at most:
         </P>
+        <T
+          head={["Fund", "Share of your equity", "What it holds"]}
+          rows={[
+            [
+              "Nifty 500 index fund",
+              "75 to 100%",
+              "India’s 500 largest listed companies, about 90% of the market by value. Your core",
+            ],
+            [
+              "Nifty Midcap 150 index fund",
+              "0 to 25%, optional",
+              "The next tier down. More growth, bigger falls",
+            ],
+            [
+              "International index fund",
+              "10 to 15%, when open",
+              "Companies outside India, usually the US",
+            ],
+          ]}
+        />
+        <P>
+          <B>You already own mid and small caps.</B> The Nifty 500 holds large,
+          mid and small companies in proportion to their size, roughly three
+          quarters large and a quarter mid and small. That is why it is the
+          core rather than the Nifty 50, which holds only the 50 largest.
+          Don’t add a large-cap or flexi-cap fund on top: it owns what the
+          Nifty 500 already owns.
+        </P>
+        <P>
+          <B>Why not more mid and small caps?</B> They have returned more over
+          some long stretches, and they pay for it in falls. In 2008 Indian
+          small caps lost about 70% and mid caps about 65%, against about 55%
+          for the Nifty 50, and small caps fell by more than half again
+          between 2018 and 2020. Extra return only arrives if you hold on
+          through those falls, which is exactly when most people sell. A
+          Midcap 150 fund for up to a quarter of your equity gives you the
+          tilt without betting the plan on your nerve.
+        </P>
+        <P>
+          <B>Choosing one fund for an index.</B> Several companies run a Nifty
+          500 fund, and they differ in only three ways. Pick the direct plan and
+          growth option, then the lowest expense ratio (under about 0.3% for a
+          Nifty 50 fund, about 0.5% for the others), then the smallest tracking
+          difference, the amount by which its return trailed the index over 3
+          years. Both are on the fund’s factsheet.
+        </P>
+        <P>
+          <B>Already own several funds?</B> First get one statement of all of
+          them: the free Consolidated Account Statement from CAMS or KFintech
+          lists every mutual fund you hold, across every fund house. Then:
+        </P>
+        <OL>
+          <li>
+            <B>Stop the SIPs</B> into everything except your chosen index funds,
+            and start SIPs into those. New money alone fixes a lot.
+          </li>
+          <li>
+            <B>Keep what you hold for now.</B> An old fund still counts towards
+            your equity, so there is no rush to sell it.
+          </li>
+          <li>
+            <B>Move it across slowly.</B> Each year sell enough of the old funds
+            to use the ₹1.25 lakh of tax-free equity gains, starting with
+            regular plans and funds that overlap. Sell only units held over 12
+            months; earlier sales are taxed at 20% and often carry a 1% exit
+            load.
+          </li>
+        </OL>
         <P>
           <B>International.</B> A 10 to 15% slice of your equity outside India
           spreads country and currency risk. Most international funds are
@@ -801,6 +926,32 @@ export default function MoneyHandbookArticle() {
         <p className="mt-10 text-neutral-900">
           <Mark>That is the whole system. Set it up once, review it once a year, and get on with your life.</Mark>
         </p>
+
+        <div className="mt-14 border-t border-neutral-200 pt-8">
+          <H3>A default, not a rulebook</H3>
+          <P>
+            Everything here is the plan that holds up best on the evidence: S&amp;P’s
+            SPIVA reports, SEBI’s trading studies, IRDAI’s rules, RBI and AMFI
+            data, the Income-tax Act and the research cited along the way. It
+            is built for the typical salaried person, which means it is
+            deliberately boring. That is its strength, but it isn’t the only
+            way to do well.
+          </P>
+          <P>
+            If you want to try for more, picking stocks, backing a fund manager
+            you believe in, or buying a property you understand, go ahead. Do it
+            with a slice you decide in advance, say 10% of your investments,
+            keep the core running untouched underneath it, and compare the
+            result honestly with what an index fund would have made. If you
+            beat it after a few years, you have earned the right to more. If not,
+            the core has kept you safe while you found out.
+          </P>
+          <p className="text-[12.5px] leading-[1.6] text-neutral-400">
+            General guidance, not advice for your situation. Figures as of
+            December 2026; for anything large or unusual, such as a business,
+            an inheritance or income abroad, talk to a SEBI-registered investment adviser, who charges you a fee instead of earning commission.
+          </p>
+        </div>
       </Ch>
     </article>
   );

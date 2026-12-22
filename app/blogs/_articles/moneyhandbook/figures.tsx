@@ -27,7 +27,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 /* primitives                                                                  */
 /* -------------------------------------------------------------------------- */
 
-function useSeen<T extends Element>(rootMargin = "0px 0px -12% 0px") {
+function useSeen<T extends Element>(rootMargin = "0px 0px -5% 0px") {
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -94,9 +94,9 @@ function Rupees({ value, ms }: { value: number; ms?: number }) {
 
 const riseStyle = (seen: boolean): React.CSSProperties => ({
   opacity: seen ? 1 : 0,
-  filter: seen ? "none" : "blur(4px)",
-  transform: seen ? "none" : "translateY(6px)",
-  transition: "opacity 600ms ease, filter 600ms ease, transform 600ms ease",
+  filter: seen ? "none" : "blur(2px)",
+  transform: seen ? "none" : "translateY(4px)",
+  transition: "opacity 350ms ease, filter 350ms ease, transform 350ms ease",
 });
 
 /** Marker-pen highlight that draws itself in when it scrolls into view. */
@@ -148,7 +148,7 @@ export function Fig({
   children: React.ReactNode;
   caption?: React.ReactNode;
 }) {
-  const { ref, seen } = useSeen<HTMLDivElement>("0px 0px -18% 0px");
+  const { ref, seen } = useSeen<HTMLDivElement>("0px 0px 10% 0px");
   return (
     <div ref={ref} className="my-12" style={riseStyle(seen)}>
       <figure>
@@ -444,71 +444,6 @@ export function Toc({ items }: { items: { id: string; title: string }[] }) {
         ))}
       </ol>
     </nav>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* the order: steps that build themselves                                      */
-/* -------------------------------------------------------------------------- */
-
-function StairsBody() {
-  const seen = useFigSeen();
-  const [hover, setHover] = useState<number | null>(null);
-  const steps = [
-    ["Two accounts", "ch. 1"],
-    ["Emergency fund", "ch. 2"],
-    ["Insurance", "ch. 4–5"],
-    ["Invest", "ch. 6–10"],
-    ["Goals & review", "ch. 11–13"],
-  ];
-  const lit = hover ?? steps.length - 1;
-  return (
-    <>
-      <div
-        className="grid h-[168px] grid-cols-5 items-end gap-1.5"
-        onMouseLeave={() => setHover(null)}
-      >
-        {steps.map(([name, ch], i) => (
-          <div
-            key={name}
-            onMouseEnter={() => setHover(i)}
-            className="relative"
-            style={{
-              height: seen ? 64 + i * 26 : 0,
-              opacity: seen ? 1 : 0,
-              transition: `height 800ms ${EASE} ${i * 130}ms, opacity 300ms ease ${i * 130}ms`,
-            }}
-          >
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 rounded-t-md border-[1.5px] border-b-0 border-neutral-900"
-              style={{
-                background: (hover === null ? i === lit : i <= lit) ? MARK : "#fff",
-                transition: "background 250ms ease",
-                ...SK,
-              }}
-            />
-            <div
-              className={`${HAND} relative flex h-full flex-col justify-between overflow-hidden px-1.5 pt-2 pb-1.5 sm:px-2.5`}
-            >
-              <span className="text-[12px] font-medium leading-tight text-neutral-900 sm:text-[13.5px]">
-                {name}
-              </span>
-              <span className="text-[11px] text-neutral-500">{ch}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-      <Rule className="-my-1.5" />
-    </>
-  );
-}
-
-export function OrderStairs() {
-  return (
-    <Fig caption="Build from the left. Each step protects the ones after it: without the first three, one bad month forces you to sell investments at the worst time.">
-      <StairsBody />
-    </Fig>
   );
 }
 
