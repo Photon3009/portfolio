@@ -16,7 +16,7 @@ const WPM = 225; // average adult reading speed for non-fiction
 
 // props whose string values are read by a human, not the machine
 const PROSE_PROPS =
-  /\b(?:caption|label|summary|kicker|title|body|what|lesson|fate|note|line|def|sub|tab|eg|verdict|placeholder)\s*=\s*(?:"([^"]*)"|\{`([^`]*)`\})/g;
+  /\b(?:caption|label|rule|summary|kicker|title|body|what|lesson|fate|note|line|def|sub|tab|eg|verdict|placeholder)\s*=\s*(?:"([^"]*)"|\{`([^`]*)`\})/g;
 
 function prose(src) {
   let s = src
@@ -46,6 +46,7 @@ const words = (t) => t.split(/\s+/).filter((w) => /[a-zA-Z0-9]/.test(w)).length;
 
 const DIR = "app/blogs/_articles";
 const articles = {
+  "money-handbook": ["moneyhandbook.tsx", "moneyhandbook/figures.tsx"],
   "mechanic-is-a-man": ["stereotype.tsx", "stereotype/figures.tsx", "stereotype/illustrations.tsx"],
   "systems-of-record-reimagined": ["contextgraphs.tsx"],
   "a-reliable-knowledge-graph": ["knowledgegraph.tsx"],
